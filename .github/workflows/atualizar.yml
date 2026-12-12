@@ -1,0 +1,44 @@
+name: Atualizar análise
+
+# Todo dia 15 busca os dados novos do Banco Central, refaz os gráficos e o README.
+on:
+  schedule:
+    - cron: "0 12 15 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "requirements.txt", ".github/workflows/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analise
+  cancel-in-progress: true
+
+jobs:
+  analise:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar as bibliotecas
+        run: pip install -r requirements.txt
+
+      - name: Buscar os dados do Banco Central
+        run: python src/coleta.py
+
+      - name: Analisar e gerar os gráficos
+        run: python src/analise.py
+
+      - name: Salvar os resultados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data figuras resultados README.md
+          git diff --cached --quiet || { git commit -m "Atualiza dados e gráficos"; git push; }
