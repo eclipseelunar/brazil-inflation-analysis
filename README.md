@@ -12,6 +12,13 @@ Os dados são atualizados sozinhos: todo dia 15, o GitHub Actions busca as séri
 ## Principais resultados
 
 <!-- resultados -->
+_Dados de jan/2000 a nov/2026. Esta seção é escrita pelo `src/analise.py` a cada atualização._
+
+- **Inflação acumulada:** desde jan/2000, o IPCA somou **386,9%**. O que custava R$ 100,00 passou a custar cerca de **R$ 486,88**.
+- **Inflação em 12 meses:** hoje em **4,8%**. O pico foi 17,2% (mai/2003) e o vale, 1,9% (mai/2020).
+- **Meta de inflação:** o IPCA fechou o ano acima do centro da meta em **20 de 26 anos** (2000 a 2025). A maior distância foi em 2002: 12,5% contra uma meta de 3,5%.
+- **Juro real:** a Selic descontada a inflação está em **8,9%** em 12 meses (média do período: 5,7%). Ficou negativo em 22 meses: out/2020 a jul/2022 (22 meses).
+- **Dólar e inflação:** a correlação entre a alta do dólar e o IPCA é 0,21 no mesmo mês e chega a **0,44 com 7 meses de defasagem**. O dólar (média mensal) foi de R$ 1,80 para R$ 5,66.
 <!-- /resultados -->
 
 ## Gráficos

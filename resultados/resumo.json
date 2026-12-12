@@ -1,0 +1,52 @@
+{
+  "inicio": "jan/2000",
+  "fim": "nov/2026",
+  "ipca_acumulado_pct": 386.8817968895085,
+  "r100_hoje": 486.8817968895085,
+  "ipca_12m_atual": 4.816353380470684,
+  "ipca_12m_pico": 17.235306582497145,
+  "ipca_12m_pico_mes": "mai/2003",
+  "ipca_12m_vale": 1.8774877402777834,
+  "ipca_12m_vale_mes": "mai/2020",
+  "anos_comparados": 26,
+  "anos_acima_da_meta": 20,
+  "primeiro_ano": 2000,
+  "ultimo_ano": 2025,
+  "pior_ano": 2002,
+  "pior_ano_ipca": 12.530337079575006,
+  "pior_ano_meta": 3.5,
+  "juro_real_atual": 8.89622228265836,
+  "juro_real_medio": 5.714377695825772,
+  "juro_real_max": 14.373138570643306,
+  "juro_real_max_mes": "mar/2004",
+  "meses_juro_real_negativo": 22,
+  "periodos_juro_real_negativo": [
+    "out/2020 a jul/2022 (22 meses)"
+  ],
+  "juro_real_por_decada": {
+    "2000s": 8.99,
+    "2010s": 3.98,
+    "2020s": 3.92
+  },
+  "correlacao_por_defasagem": {
+    "0": 0.208,
+    "1": 0.265,
+    "2": 0.315,
+    "3": 0.361,
+    "4": 0.398,
+    "5": 0.422,
+    "6": 0.437,
+    "7": 0.441,
+    "8": 0.433,
+    "9": 0.417,
+    "10": 0.397,
+    "11": 0.376,
+    "12": 0.358
+  },
+  "melhor_defasagem_meses": 7,
+  "melhor_correlacao": 0.44116485483702256,
+  "correlacao_sem_defasagem": 0.20762745121891613,
+  "dolar_inicio": 1.8037,
+  "dolar_fim": 5.6645,
+  "selic_12m_atual": 14.141049165774056
+}
