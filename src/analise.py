@@ -63,6 +63,12 @@ def cabecalho(fig, titulo, subtitulo):
     fig.text(0.012, 0.015, FONTE, fontsize=8, color=CINZA)
 
 
+def anos_no_eixo(ax, inicio, fim):
+    """Marca os anos de 4 em 4 só até o último dado (a sobra à direita é para os rótulos)."""
+    anos = list(range(inicio.year, fim.year + 1, 4))
+    ax.set_xticks([pd.Timestamp(year=a, month=1, day=1) for a in anos], [str(a) for a in anos])
+
+
 def salvar(fig, nome):
     os.makedirs(FIG, exist_ok=True)
     fig.savefig(os.path.join(FIG, nome), bbox_inches="tight", pad_inches=0.15)
@@ -157,6 +163,7 @@ def grafico_meta(df, r):
                 xytext=(10, -2), textcoords="offset points", fontsize=9, color=TEXTO)
     ax.set_ylabel("% em 12 meses")
     ax.set_xlim(df.index[0], fim + pd.DateOffset(months=40))
+    anos_no_eixo(ax, df.index[0], fim)
     ax.set_ylim(bottom=0)
     cabecalho(fig, f"A inflação fechou o ano acima do centro da meta em {r['anos_acima_da_meta']} de {r['anos_comparados']} anos",
               f"IPCA acumulado em 12 meses e centro da meta de inflação, {r['inicio']} a {r['fim']}")
@@ -183,6 +190,7 @@ def grafico_juros(df, r):
     a2.annotate(f"hoje: {br(r['juro_real_atual'])}%", (fim, jr.iloc[-1]), xytext=(6, 0),
                 textcoords="offset points", va="center", fontsize=9, color=TEXTO)
     a2.set_xlim(df.index[0], fim + pd.DateOffset(months=30))
+    anos_no_eixo(a2, df.index[0], fim)
     cabecalho(fig, f"O juro real ficou negativo em {r['meses_juro_real_negativo']} meses; hoje está em {br(r['juro_real_atual'])}% ao ano",
               "Em cima: Selic e IPCA acumulados em 12 meses. Embaixo: juro real (Selic descontada a inflação).")
     salvar(fig, "2_juros_e_inflacao.png")
@@ -209,8 +217,10 @@ def grafico_cambio(correl, r):
 def grafico_calor(df):
     tabela = df.assign(ano=df.index.year, mes=df.index.month).pivot(index="ano", columns="mes", values="ipca")
     fig, ax = plt.subplots(figsize=(10, 8.6))
-    fig.subplots_adjust(top=0.89, bottom=0.07)
-    mapa = LinearSegmentedColormap.from_list("ipca", [LARANJA, "#f4f4f4", "#9cc3ef", AZUL, "#0f3f7a"])
+    fig.subplots_adjust(top=0.86, bottom=0.07)
+    # o cinza neutro fica exatamente no zero (meio da escala); laranja = deflação, azul = inflação
+    mapa = LinearSegmentedColormap.from_list(
+        "ipca", [(0, LARANJA), (0.5, "#f2f2f2"), (0.62, "#9cc3ef"), (0.82, AZUL), (1, "#0f3f7a")])
     vmin = min(float(np.nanmin(tabela.values)), -0.1)
     norma = TwoSlopeNorm(vmin=vmin, vcenter=0, vmax=float(np.nanmax(tabela.values)))
     img = ax.imshow(tabela.values, cmap=mapa, norm=norma, aspect="auto")
